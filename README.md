@@ -63,6 +63,13 @@ the same random number stream, like KFOLD's `-n` option.
 0.01, 0.02, ..., 0.09, 0.1, 0.2, ... us (nine per decade). Each snapshot
 records the structure present at that time.
 
+A longer, runnable tour (energies, a trajectory, occupancy, first
+passage times and a pandas summary) is in `examples/quickstart.py`:
+
+```bash
+python examples/quickstart.py
+```
+
 ## Command line
 
 `cykfold` is a drop-in replacement for `Kfold.x`, with the same flags,

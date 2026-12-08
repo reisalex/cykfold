@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77", "Cython>=3.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cykfold"
+version = "0.1.0"
+description = "Cython port of KFOLD: kinetic Monte Carlo RNA folding with Turner energies"
+readme = "README.md"
+license = "BSD-2-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+pandas = ["pandas"]
+
+[project.scripts]
+cykfold = "cykfold.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cykfold = ["*.pyx", "*.h"]
+
+[tool.black]
+line-length = 75
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src/cykfold"]
+addopts = "--doctest-modules"

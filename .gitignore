@@ -1,0 +1,10 @@
+.venv/
+build/
+dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+src/cykfold/_core.c
+src/cykfold/*.so
+src/cykfold/*.pyd
+*.html

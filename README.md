@@ -101,14 +101,26 @@ python tools/extract_params.py c ../kfold/src/ENERGY \
 
 ## Layout
 
-| Path | Contents |
-| --- | --- |
-| `src/cykfold/_core.pyx` | Cython port of the KFOLD kinetics and energy routines |
-| `src/cykfold/kfold.py` | `KFold`, `Trajectory`, `run_kfold`, `structure_energy` |
-| `src/cykfold/structure.py` | Sequence and dot-bracket validation |
-| `src/cykfold/formats.py` | KFOLD input and output formats |
-| `src/cykfold/cli.py` | `Kfold.x` compatible command line |
-| `tests/` | Unit tests and FORTRAN comparison tests |
+- `src/cykfold/_core.pyx`: Cython port of the KFOLD kinetics and
+  energy routines
+- `src/cykfold/kfold.py`: `KFold`, `Trajectory`, `run_kfold`,
+  `structure_energy`
+- `src/cykfold/structure.py`: sequence and dot-bracket validation
+- `src/cykfold/formats.py`: KFOLD input and output formats
+- `src/cykfold/cli.py`: `Kfold.x` compatible command line
+- `tests/`: unit tests and FORTRAN comparison tests
+
+## Code style
+
+Python follows PEP 8 and is formatted with Black; the Cython core is
+checked with cython-lint. All files keep lines to 75 characters:
+
+```bash
+python -m pip install black cython-lint flake8
+black --check src tests tools setup.py
+cython-lint --max-line-length 75 src/cykfold/_core.pyx
+flake8 src tests tools setup.py
+```
 
 ## License
 

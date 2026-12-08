@@ -668,7 +668,7 @@ cdef void loop_reac(Rna* r, int indx) noexcept nogil:
     cdef int j = r.ibsp[i]
     cdef int n = r.n
     cdef int nh, ns, nt, iloop, ks, ke, k, icnt
-    cdef int l, lmx, kp, ip, jp, is_, js, icase, mh, ms, mt
+    cdef int ll, lmx, kp, ip, jp, is_, js, icase, mh, ms, mt
     cdef double x, dg, atot, rate
 
     if i == n:
@@ -696,7 +696,7 @@ cdef void loop_reac(Rna* r, int indx) noexcept nogil:
             r.wrk1[k] = 0.0
             r.wrk2[k] = 0.0
             x = 0.0
-            l = 2
+            ll = 2
             lmx = nt / 2 + 1
             if nt % 2 == 0 and icnt + 1 > lmx - 1:
                 lmx = lmx - 1
@@ -704,15 +704,15 @@ cdef void loop_reac(Rna* r, int indx) noexcept nogil:
                 lmx = nt - icnt
             kp = k + 1
             is_ = r.iseq[k]
-            while l <= lmx:
+            while ll <= lmx:
                 if r.ibsp[kp] == 0:
                     js = r.iseq[kp]
-                    if l > 4 and iwc(is_, js) == 1:
-                        x = x + r.pnuc[l]
+                    if ll > 4 and iwc(is_, js) == 1:
+                        x = x + r.pnuc[ll]
                 else:
-                    l += 1
+                    ll += 1
                     kp = r.ibsp[kp]
-                l += 1
+                ll += 1
                 kp += 1
             r.wrk1[k] = x
             atot = atot + x
@@ -757,15 +757,15 @@ cdef void loop_reac(Rna* r, int indx) noexcept nogil:
                     rate = RATEH
                 elif iloop == 0 or k != ke:
                     icase = 3
-                    l = r.link[ip]
-                    mh = r.nhlx[l]
-                    ms = r.nsgl[l]
+                    ll = r.link[ip]
+                    mh = r.nhlx[ll]
+                    ms = r.nsgl[ll]
                     mt = ms + 2 * mh
                     if iloop == 1:
-                        l = nt if nt < mt else mt
+                        ll = nt if nt < mt else mt
                     else:
-                        l = mt
-                    rate = r.pnuc[l]
+                        ll = mt
+                    rate = r.pnuc[ll]
             if icase > 0:
                 dg = deltag_hr(r, ip, jp)
                 if icase != 3:
@@ -822,9 +822,9 @@ cdef void loop_reac(Rna* r, int indx) noexcept nogil:
             # Defect diffusion: pull
             icase = 0
             if r.link[ip] != 0 and (iloop == 0 or k != ke):
-                l = r.link[ip]
-                mh = r.nhlx[l]
-                ms = r.nsgl[l]
+                ll = r.link[ip]
+                mh = r.nhlx[ll]
+                ms = r.nsgl[ll]
                 icase = 1
                 if mh == 1 and ms == 3:
                     icase = 0
@@ -878,7 +878,7 @@ cdef void loop_reac(Rna* r, int indx) noexcept nogil:
 
 cdef void copy_last_loop(Rna* r, int dst, int nl) noexcept nogil:
     """Move loop ``nl`` into slot ``dst`` and relink its nucleotides."""
-    cdef int kp, l
+    cdef int kp, ll
     if dst == nl:
         return
     r.loops[dst] = r.loops[nl]
@@ -888,14 +888,14 @@ cdef void copy_last_loop(Rna* r, int dst, int nl) noexcept nogil:
     loop_resum(r, dst)
     kp = r.loops[nl]
     r.link[kp] = dst
-    l = kp + 1
-    while l < r.ibsp[kp]:
-        if r.link[l] == nl:
-            r.link[l] = dst
-        if r.ibsp[l] > l:
-            l = r.ibsp[l]
+    ll = kp + 1
+    while ll < r.ibsp[kp]:
+        if r.link[ll] == nl:
+            r.link[ll] = dst
+        if r.ibsp[ll] > ll:
+            ll = r.ibsp[ll]
         else:
-            l += 1
+            ll += 1
 
 
 cdef void drop_last_loop(Rna* r, int nl, int* nsum) noexcept nogil:
@@ -1183,7 +1183,7 @@ cdef void loop_fire(Rna* r, int indx, double amax) noexcept nogil:
     cdef int nl = r.nl
     cdef int nsum = r.nsum
     cdef int nh, ns, nt, iloop, ks, ke, k, icnt
-    cdef int l, lmx, ip, jp, is_, js, icase, mh, ms
+    cdef int ll, lmx, ip, jp, is_, js, icase, mh, ms
     cdef int jndx, kndx, jumped
     cdef int kp = 0
     cdef double atot, dg
@@ -1209,7 +1209,7 @@ cdef void loop_fire(Rna* r, int indx, double amax) noexcept nogil:
         # Nucleation events
         if r.ibsp[k] == 0:
             if atot + r.wrk1[k] >= amax:
-                l = 2
+                ll = 2
                 lmx = nt / 2 + 1
                 if nt % 2 == 0 and icnt + 1 > lmx - 1:
                     lmx = lmx - 1
@@ -1217,19 +1217,19 @@ cdef void loop_fire(Rna* r, int indx, double amax) noexcept nogil:
                     lmx = nt - icnt
                 kp = k + 1
                 is_ = r.iseq[k]
-                while l <= lmx:
+                while ll <= lmx:
                     if r.ibsp[kp] == 0:
                         js = r.iseq[kp]
-                        if l > 4 and iwc(is_, js) == 1:
-                            atot = atot + r.pnuc[l]
+                        if ll > 4 and iwc(is_, js) == 1:
+                            atot = atot + r.pnuc[ll]
                             if atot >= amax:
                                 fire_nucleation(r, indx, j, k, kp, nh,
                                                 ns, iloop, nl, nsum)
                                 return
                     else:
-                        l += 1
+                        ll += 1
                         kp = r.ibsp[kp]
-                    l += 1
+                    ll += 1
                     kp += 1
             atot = atot + r.wrk1[k]
 
@@ -1296,9 +1296,9 @@ cdef void loop_fire(Rna* r, int indx, double amax) noexcept nogil:
                     if iloop == 1 and k == ke:
                         icase = 2
                 elif iloop == 0 or k != ke:
-                    l = r.link[ip]
-                    mh = r.nhlx[l]
-                    ms = r.nsgl[l]
+                    ll = r.link[ip]
+                    mh = r.nhlx[ll]
+                    ms = r.nsgl[ll]
                     icase = 3
             if icase > 0:
                 if icase == 2:
@@ -1334,14 +1334,14 @@ cdef void loop_fire(Rna* r, int indx, double amax) noexcept nogil:
                         r.nhlx[indx] = nh + mh - 2
                         r.nsgl[indx] = ns + ms + 2
                         jndx = r.link[ip]
-                        l = ip + 1
-                        while l < jp:
-                            if r.link[l] == jndx:
-                                r.link[l] = indx
-                            if r.ibsp[l] > l:
-                                l = r.ibsp[l]
+                        ll = ip + 1
+                        while ll < jp:
+                            if r.link[ll] == jndx:
+                                r.link[ll] = indx
+                            if r.ibsp[ll] > ll:
+                                ll = r.ibsp[ll]
                             else:
-                                l += 1
+                                ll += 1
                         copy_last_loop(r, jndx, nl)
                         if indx != nl:
                             jndx = indx
@@ -1413,9 +1413,9 @@ cdef void loop_fire(Rna* r, int indx, double amax) noexcept nogil:
             if not jumped:
                 icase = 0
                 if r.link[ip] != 0 and (iloop == 0 or k != ke):
-                    l = r.link[ip]
-                    mh = r.nhlx[l]
-                    ms = r.nsgl[l]
+                    ll = r.link[ip]
+                    mh = r.nhlx[ll]
+                    ms = r.nsgl[ll]
                     icase = 1
                     if mh == 1 and ms == 3:
                         icase = 0
@@ -1953,7 +1953,7 @@ cdef double deltag_hd(Rna* r, int ii, int jj, int kk) noexcept nogil:
     cdef int* s = r.iseq
     cdef int* b = r.ibsp
     cdef int n = r.n
-    cdef int i, j, nh, ns, iloop, mh, ms, k, l, ip, jp, is_, js
+    cdef int i, j, nh, ns, iloop, mh, ms, k, ll, ip, jp, is_, js
     cdef int kloop = 1
     cdef int shift
     cdef float c = c_log()
@@ -1965,8 +1965,8 @@ cdef double deltag_hd(Rna* r, int ii, int jj, int kk) noexcept nogil:
         mh = r.nhlx[k]
         ms = r.nsgl[k]
         k = r.loops[k]
-        l = b[k]
-        if k > l:
+        ll = b[k]
+        if k > ll:
             kloop = 0
     else:
         mh = 2
@@ -2583,6 +2583,6 @@ cdef class Engine:
         """Current loops as ``(closing nucleotide, helices, unpaired)``
         in internal order; loop 1 is the exterior loop."""
         return [
-            (self.r.loops[l], self.r.nhlx[l], self.r.nsgl[l])
-            for l in range(1, self.r.nl + 1)
+            (self.r.loops[ll], self.r.nhlx[ll], self.r.nsgl[ll])
+            for ll in range(1, self.r.nl + 1)
         ]

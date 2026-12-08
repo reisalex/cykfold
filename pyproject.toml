@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cykfold"
 version = "0.1.0"
-description = "Cython port of KFOLD: kinetic Monte Carlo RNA folding with Turner energies"
+description = "Cython port of KFOLD, kinetic Monte Carlo RNA folding"
 readme = "README.md"
 license = "BSD-2-Clause"
 license-files = ["LICENSE"]
@@ -14,6 +14,7 @@ dependencies = []
 
 [project.optional-dependencies]
 test = ["pytest"]
+lint = ["black", "cython-lint", "flake8"]
 pandas = ["pandas"]
 
 [project.scripts]
@@ -31,3 +32,6 @@ line-length = 75
 [tool.pytest.ini_options]
 testpaths = ["tests", "src/cykfold"]
 addopts = "--doctest-modules"
+
+[tool.cython-lint]
+max-line-length = 75

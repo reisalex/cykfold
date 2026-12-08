@@ -224,8 +224,11 @@ def emit_c(tables: dict) -> str:
         c_array(name, flat(table))
     for name, values in tables["loop"].items():
         c_array(name, values)
-    seqs = ", ".join(f'"{s}"' for s in tables["tetraloops"])
-    out.append(f"static const char TETRALOOPS[30][7] = {{{seqs}}};")
+    seqs = [f'"{s}"' for s in tables["tetraloops"]]
+    out.append("static const char TETRALOOPS[30][7] = {")
+    for i in range(0, len(seqs), 6):
+        out.append("    " + ", ".join(seqs[i : i + 6]) + ",")
+    out.append("};")
     out.append("")
     out.append("#endif")
     out.append("")

@@ -1,10 +1,55 @@
-.venv/
+# Cython output (regenerated from _core.pyx on every build)
+src/cykfold/*.c
+src/cykfold/*.cpp
+src/cykfold/*.html
+*.so
+*.pyd
+*.dll
+*.dylib
+*.o
+*.obj
+
+# Python build and packaging
 build/
 dist/
+wheelhouse/
 *.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
 __pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# Test, coverage and tool caches
 .pytest_cache/
-src/cykfold/_core.c
-src/cykfold/*.so
-src/cykfold/*.pyd
-*.html
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Simulation output written by examples or the CLI
+*.traj
+*.log
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db

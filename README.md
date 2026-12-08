@@ -13,7 +13,7 @@ macOS, `build-essential` on Linux, MSVC on Windows). There are no
 runtime dependencies.
 
 ```bash
-git clone <this repository> cykfold
+git clone https://github.com/reisalex/cykfold.git
 cd cykfold
 python -m pip install .
 ```
